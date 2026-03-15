@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOS Maladies Systémiques Trainer</title>
+  <meta name="description" content="Entraînement à la reconnaissance diagnostique rapide des maladies systémiques — 6ème année médecine, Faculté Badji Mokhtar Annaba.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN: HOME
+═══════════════════════════════════════════════ -->
+<div id="screen-home" class="screen">
+  <div class="home-bg-decoration"></div>
+  <div class="home-content">
+
+    <div class="home-badge">
+      <span>🏥</span>
+      <span>Faculté Badji Mokhtar — Annaba · 6ème Année</span>
+    </div>
+
+    <h1 class="home-title">
+      ECOS <span>Maladies Systémiques</span> Trainer
+    </h1>
+    <p class="home-subtitle">
+      Entraîne ta reconnaissance diagnostique rapide des maladies systémiques.
+    </p>
+    <p class="home-institution">
+      Format ECOS · Symptômes → Diagnostic · Révision accélérée
+    </p>
+
+    <div class="home-actions">
+      <button id="btn-review" class="home-btn btn-review-home">
+        <span class="home-btn-icon">📖</span>
+        <span class="home-btn-label">Révision</span>
+        <span class="home-btn-desc">Fiches flashcard par maladie</span>
+      </button>
+      <button id="btn-practice" class="home-btn btn-practice-home">
+        <span class="home-btn-icon">🧪</span>
+        <span class="home-btn-label">Entraînement</span>
+        <span class="home-btn-desc">QCM style ECOS chronométré</span>
+      </button>
+    </div>
+
+    <div class="home-stats">
+      <div class="home-stat">
+        <span class="home-stat-num">17</span>
+        <span class="home-stat-label">Maladies / Sous-types</span>
+      </div>
+      <div class="home-stat">
+        <span class="home-stat-num">2</span>
+        <span class="home-stat-label">Types de questions</span>
+      </div>
+      <div class="home-stat">
+        <span class="home-stat-num">∞</span>
+        <span class="home-stat-label">Questions aléatoires</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN: REVIEW
+═══════════════════════════════════════════════ -->
+<div id="screen-review" class="screen">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-logo">📖</div>
+    <div>
+      <span class="header-title">Mode Révision</span>
+      <span class="header-sub">Flashcards — Maladies Systémiques</span>
+    </div>
+    <div class="header-spacer"></div>
+    <button id="btn-back-review" class="btn-back">← Accueil</button>
+  </header>
+
+  <!-- Content -->
+  <div class="review-layout">
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Progression</span>
+        <span id="review-counter">1 / 11</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="review-progress-fill" style="width: 9%"></div>
+      </div>
+    </div>
+
+    <!-- Flashcard -->
+    <div class="flashcard-scene">
+      <div id="flashcard" style="--card-accent: #0891b2">
+
+        <!-- Front -->
+        <div class="card-face card-front">
+          <span id="card-front-category" class="card-category-badge">Connectivite</span>
+          <span id="card-front-abbr" class="card-abbr">LES</span>
+          <h2 id="card-front-name" class="card-disease-name">Lupus érythémateux systémique</h2>
+          <p id="card-front-hint" class="card-flip-hint">
+            <span class="flip-icon">↻</span>
+            Cliquez pour révéler le profil clinique
+          </p>
+        </div>
+
+        <!-- Back -->
+        <div class="card-face card-back">
+          <div>
+            <p class="card-back-section-label">Profil clinique clé</p>
+            <ul id="card-back-pattern" class="card-pattern-list"></ul>
+          </div>
+          <div>
+            <p class="card-back-section-label">Clé ECOS</p>
+            <div class="card-back-clue-box" id="card-back-clue"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="review-nav">
+      <button id="btn-prev-card" class="btn-nav">← Préc.</button>
+      <button id="btn-shuffle-cards" class="btn-shuffle">⇄ Mélanger</button>
+      <button id="btn-next-card" class="btn-nav">Suiv. →</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN: PRACTICE
+═══════════════════════════════════════════════ -->
+<div id="screen-practice" class="screen">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-logo">🧪</div>
+    <div>
+      <span class="header-title">Mode Entraînement</span>
+      <span class="header-sub">Questions ECOS — Maladies Systémiques</span>
+    </div>
+    <div class="header-spacer"></div>
+    <button id="btn-back-practice" class="btn-back">← Accueil</button>
+  </header>
+
+  <!-- Content -->
+  <div class="practice-layout">
+
+    <!-- Score Panel -->
+    <div class="score-panel">
+      <div class="score-ring-wrap">
+        <svg class="score-ring-svg" viewBox="0 0 64 64">
+          <circle class="score-ring-bg" cx="32" cy="32" r="28"/>
+          <circle id="score-ring" cx="32" cy="32" r="28"/>
+        </svg>
+        <div class="score-ring-label" id="score-percent">0%</div>
+      </div>
+      <div class="score-details">
+        <div class="score-fraction">
+          <span id="score-correct">0</span>
+          <sup> / </sup>
+          <span id="score-total">0</span>
+        </div>
+        <div class="score-fraction-label">Bonnes réponses</div>
+      </div>
+      <button id="btn-reset-practice" class="btn-reset">↺ Reset</button>
+    </div>
+
+    <!-- Question Area -->
+    <div id="question-area">
+      <div class="question-card">
+        <div id="question-type-badge" class="question-type-badge">Type 1 — Symptômes → Diagnostic</div>
+        <div id="question-stem"></div>
+        <div id="answer-options" class="answer-options single-choice"></div>
+      </div>
+    </div>
+
+    <!-- Feedback -->
+    <div id="answer-feedback" class="answer-feedback hidden"></div>
+
+    <!-- Next Question -->
+    <button id="btn-next-question" class="btn-next-q hidden">
+      <span>Question suivante</span>
+      <span>→</span>
+    </button>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TOAST
+═══════════════════════════════════════════════ -->
+<div id="toast"></div>
+
+<!-- ═══════════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════════ -->
+<script src="diseases.js"></script>
+<script src="script.js"></script>
+
+<!-- Progress bar hook: inject via MutationObserver on review-counter -->
+<script>
+  const reviewCounter = document.getElementById("review-counter");
+  const fillBar = document.getElementById("review-progress-fill");
+  if (reviewCounter && fillBar) {
+    const obs = new MutationObserver(() => {
+      const txt = reviewCounter.textContent.split("/");
+      if (txt.length === 2) {
+        const cur = parseInt(txt[0].trim());
+        const tot = parseInt(txt[1].trim());
+        if (!isNaN(cur) && !isNaN(tot) && tot > 0) {
+          fillBar.style.width = (cur / tot * 100) + "%";
+        }
+      }
+    });
+    obs.observe(reviewCounter, { childList: true, subtree: true, characterData: true });
+  }
+</script>
+
+</body>
+</html>
